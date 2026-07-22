@@ -64,7 +64,7 @@ Use a **GodotxHealthBarStyle** resource (New Resource → GodotxHealthBarStyle) 
 
 ## Demo
 
-Open **scenes/demo/health_bar_x_demo.tscn** and run the project (or set it as main scene and press F5). The demo includes:
+Open **scenes/demo/godotx_health_bar_demo.tscn** and run the project (or set it as main scene and press F5). The demo includes:
 
 - **HUD section**: GodotxHealthBarControl with value slider and controls for roundness, border, fill inset, animation, thresholds, label/icon position and offsets, shadow, gradient.
 - **World section**: Simple character and GodotxHealthBar2D above it with follow target; value and character position sliders.

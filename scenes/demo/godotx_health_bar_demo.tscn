@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b5cs8ohl5j3be"]
 
-[ext_resource type="Script" uid="uid://da10f0px3oj75" path="res://scenes/demo/health_bar_x_demo.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://da10f0px3oj75" path="res://scenes/demo/godotx_health_bar_demo.gd" id="1_script"]
 
 [node name="HealthBarXDemo" type="Control" unique_id=456618064]
 layout_mode = 3
