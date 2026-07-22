@@ -1,9 +1,9 @@
 extends Control
 
-var _hud_bar: HealthBarXControl
-var _world_bar: HealthBarX2D
+var _hud_bar: GodotxHealthBarControl
+var _world_bar: GodotxHealthBar2D
 var _world_character: Node2D
-var _style: HealthBarXStyle
+var _style: GodotxHealthBarStyle
 var _scroll: ScrollContainer
 var _vbox: VBoxContainer
 var _value_slider: HSlider
@@ -19,7 +19,7 @@ var _opt_gradient_dir: OptionButton
 var _DEMO_ICON_TEXTURE: Texture2D = preload("res://assets/images/hearth.png") as Texture2D
 
 func _ready() -> void:
-	_style = HealthBarXStyle.new()
+	_style = GodotxHealthBarStyle.new()
 	if _DEMO_ICON_TEXTURE:
 		_style.icon_texture = _DEMO_ICON_TEXTURE
 	_build_ui()
@@ -47,14 +47,14 @@ func _build_ui() -> void:
 	_scroll.add_child(_vbox)
 
 	var title = Label.new()
-	title.text = "HealthBarX Demo"
+	title.text = "GodotX Health Bar Demo"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 32)
 	_vbox.add_child(title)
 
 	_vbox.add_child(HSeparator.new())
 	_add_section_title("HUD (UI) Demo")
-	_hud_bar = HealthBarXControl.new()
+	_hud_bar = GodotxHealthBarControl.new()
 	_hud_bar.style = _style
 	_hud_bar.custom_minimum_size = Vector2(280, 28)
 	_hud_bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -232,7 +232,7 @@ func _preset_classic() -> void:
 	_style.threshold_red_max = 25
 	_style.threshold_orange_max = 60
 	_style.label_enabled = true
-	_style.label_position = HealthBarXEnums.LabelPosition.CENTER_INSIDE
+	_style.label_position = GodotxHealthBarEnums.LabelPosition.CENTER_INSIDE
 	_style.label_format = "{value}%"
 	_style.shadow_enabled = false
 	_style.gradient_enabled = false
@@ -246,7 +246,7 @@ func _preset_pill() -> void:
 	_style.use_threshold_colors = false
 	_style.fill_color = Color(0.3, 0.7, 0.4, 1)
 	_style.label_enabled = true
-	_style.label_position = HealthBarXEnums.LabelPosition.CENTER_INSIDE
+	_style.label_position = GodotxHealthBarEnums.LabelPosition.CENTER_INSIDE
 	_style.shadow_enabled = true
 	_style.shadow_blur_passes = 4
 	_apply_preset_and_sliders()
@@ -256,23 +256,23 @@ func _preset_threshold() -> void:
 	_style.threshold_red_max = 10
 	_style.threshold_orange_max = 70
 	_style.label_enabled = true
-	_style.label_position = HealthBarXEnums.LabelPosition.RIGHT
+	_style.label_position = GodotxHealthBarEnums.LabelPosition.RIGHT
 	_style.label_offset = Vector2(8, 0)
 	_apply_preset_and_sliders()
 
 func _preset_icon_overlap() -> void:
 	_style.icon_enabled = true
-	_style.icon_position = HealthBarXEnums.IconPosition.INSIDE_LEFT
+	_style.icon_position = GodotxHealthBarEnums.IconPosition.INSIDE_LEFT
 	_style.icon_offset = Vector2(4, 0)
 	_style.icon_forced_size = Vector2(20, 20)
 	_style.icon_texture = _DEMO_ICON_TEXTURE
 	_style.label_enabled = true
-	_style.label_position = HealthBarXEnums.LabelPosition.CENTER_INSIDE
+	_style.label_position = GodotxHealthBarEnums.LabelPosition.CENTER_INSIDE
 	_apply_preset_and_sliders()
 
 func _preset_label_inside() -> void:
 	_style.label_enabled = true
-	_style.label_position = HealthBarXEnums.LabelPosition.CENTER_INSIDE
+	_style.label_position = GodotxHealthBarEnums.LabelPosition.CENTER_INSIDE
 	_style.label_format = "{value}%"
 	_style.font_color = Color.WHITE
 	_style.outline_size = 1
@@ -281,7 +281,7 @@ func _preset_label_inside() -> void:
 
 func _preset_gradient_shadow() -> void:
 	_style.gradient_enabled = true
-	_style.gradient_direction = HealthBarXEnums.GradientDirection.VERTICAL
+	_style.gradient_direction = GodotxHealthBarEnums.GradientDirection.VERTICAL
 	_style.gradient_start_color = Color(1, 1, 1, 0.3)
 	_style.gradient_end_color = Color(0, 0, 0, 0.2)
 	_style.shadow_enabled = true
@@ -349,7 +349,7 @@ func _build_world_section() -> void:
 	char_rect.color = Color(0.4, 0.5, 0.7, 1)
 	_world_character.add_child(char_rect)
 
-	_world_bar = HealthBarX2D.new()
+	_world_bar = GodotxHealthBar2D.new()
 	_world_bar.bar_size = Vector2(120, 20)
 	_world_bar.style = _style
 	_world_bar.follow_target = _world_character
@@ -389,7 +389,7 @@ func _add_reset_button() -> void:
 	_vbox.add_child(btn)
 
 func _on_reset_pressed() -> void:
-	_style = HealthBarXStyle.new()
+	_style = GodotxHealthBarStyle.new()
 	if _DEMO_ICON_TEXTURE:
 		_style.icon_texture = _DEMO_ICON_TEXTURE
 	_hud_bar.style = _style

@@ -1,5 +1,5 @@
 @tool
-class_name HealthBarXStyle
+class_name GodotxHealthBarStyle
 extends Resource
 
 @export_group("Bar Geometry")
@@ -31,7 +31,7 @@ extends Resource
 
 @export_group("Gradient")
 @export var gradient_enabled: bool = false
-@export var gradient_direction: HealthBarXEnums.GradientDirection = HealthBarXEnums.GradientDirection.HORIZONTAL
+@export var gradient_direction: GodotxHealthBarEnums.GradientDirection = GodotxHealthBarEnums.GradientDirection.HORIZONTAL
 @export var gradient_start_color: Color = Color(1, 1, 1, 0.25)
 @export var gradient_end_color: Color = Color(0, 0, 0, 0.2)
 @export_range(0.0, 1.0, 0.05) var gradient_intensity: float = 1.0
@@ -39,7 +39,7 @@ extends Resource
 
 @export_group("Label")
 @export var label_enabled: bool = false
-@export var label_position: HealthBarXEnums.LabelPosition = HealthBarXEnums.LabelPosition.CENTER_INSIDE
+@export var label_position: GodotxHealthBarEnums.LabelPosition = GodotxHealthBarEnums.LabelPosition.CENTER_INSIDE
 @export var label_offset: Vector2 = Vector2.ZERO
 @export var label_format: String = "{value}%"
 @export var label_custom_max: float = 100.0
@@ -56,15 +56,15 @@ extends Resource
 @export var icon_enabled: bool = false
 @export var icon_texture: Texture2D
 @export var icon_scene: PackedScene
-@export var icon_position: HealthBarXEnums.IconPosition = HealthBarXEnums.IconPosition.BEFORE
+@export var icon_position: GodotxHealthBarEnums.IconPosition = GodotxHealthBarEnums.IconPosition.BEFORE
 @export var icon_offset: Vector2 = Vector2.ZERO
 @export var icon_forced_size: Vector2 = Vector2(24, 24)
-@export var icon_fit_mode: HealthBarXEnums.IconFitMode = HealthBarXEnums.IconFitMode.FIT
+@export var icon_fit_mode: GodotxHealthBarEnums.IconFitMode = GodotxHealthBarEnums.IconFitMode.FIT
 @export var icon_tint: Color = Color.WHITE
 
 @export_group("Animation")
 @export var animation_enabled: bool = true
-@export var animation_mode: HealthBarXEnums.AnimationMode = HealthBarXEnums.AnimationMode.TWEEN
+@export var animation_mode: GodotxHealthBarEnums.AnimationMode = GodotxHealthBarEnums.AnimationMode.TWEEN
 @export var animation_duration: float = 0.25
 @export var animation_easing: Tween.EaseType = Tween.EASE_OUT
 @export var animation_transition: Tween.TransitionType = Tween.TRANS_QUAD
@@ -104,12 +104,12 @@ func get_effective_round_radius(bar_height: float) -> float:
 
 func validate_thresholds() -> bool:
 	if threshold_red_max < 0 or threshold_red_max > 100:
-		push_error("HealthBarX: threshold_red_max must be 0..100")
+		push_error("GodotX Health Bar: threshold_red_max must be 0..100")
 		threshold_red_max = clampf(threshold_red_max, 0, 100)
 	if threshold_orange_max < 0 or threshold_orange_max > 100:
-		push_error("HealthBarX: threshold_orange_max must be 0..100")
+		push_error("GodotX Health Bar: threshold_orange_max must be 0..100")
 		threshold_orange_max = clampf(threshold_orange_max, 0, 100)
 	if threshold_red_max >= threshold_orange_max:
-		push_error("HealthBarX: threshold_red_max must be < threshold_orange_max; correcting.")
+		push_error("GodotX Health Bar: threshold_red_max must be < threshold_orange_max; correcting.")
 		threshold_orange_max = maxf(threshold_red_max + 1.0, threshold_orange_max)
 	return true

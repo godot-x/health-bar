@@ -1,4 +1,4 @@
-class_name HealthBarXEnums
+class_name GodotxHealthBarEnums
 
 enum LabelPosition {
 	TOP,
