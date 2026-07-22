@@ -1,4 +1,4 @@
-class_name HealthBarXDraw
+class_name GodotxHealthBarDraw
 extends RefCounted
 
 static func make_rounded_rect_polygon(rect: Rect2, radius: float) -> PackedVector2Array:
@@ -74,12 +74,12 @@ static func draw_shadow_approximate(canvas: CanvasItem, rect: Rect2, radius: flo
 		canvas.draw_colored_polygon(pts, c)
 	canvas.draw_colored_polygon(make_rounded_rect_polygon(rect, radius), Color(0, 0, 0, 0))
 
-static func draw_gradient_overlay(canvas: CanvasItem, rect: Rect2, _radius: float, style: HealthBarXStyle) -> void:
+static func draw_gradient_overlay(canvas: CanvasItem, rect: Rect2, _radius: float, style: GodotxHealthBarStyle) -> void:
 	if not style.gradient_enabled or style.gradient_intensity <= 0:
 		return
 	var steps = 24
 	match style.gradient_direction:
-		HealthBarXEnums.GradientDirection.HORIZONTAL:
+		GodotxHealthBarEnums.GradientDirection.HORIZONTAL:
 			for i in range(steps):
 				var t0 = float(i) / float(steps)
 				var t1 = float(i + 1) / float(steps)
@@ -88,7 +88,7 @@ static func draw_gradient_overlay(canvas: CanvasItem, rect: Rect2, _radius: floa
 				var c = style.gradient_start_color.lerp(style.gradient_end_color, (t0 + t1) * 0.5)
 				c.a *= style.gradient_intensity
 				canvas.draw_rect(Rect2(x0, rect.position.y, x1 - x0, rect.size.y), c)
-		HealthBarXEnums.GradientDirection.VERTICAL:
+		GodotxHealthBarEnums.GradientDirection.VERTICAL:
 			for i in range(steps):
 				var t0 = float(i) / float(steps)
 				var t1 = float(i + 1) / float(steps)
@@ -97,8 +97,8 @@ static func draw_gradient_overlay(canvas: CanvasItem, rect: Rect2, _radius: floa
 				var c = style.gradient_start_color.lerp(style.gradient_end_color, (t0 + t1) * 0.5)
 				c.a *= style.gradient_intensity
 				canvas.draw_rect(Rect2(rect.position.x, y0, rect.size.x, y1 - y0), c)
-		HealthBarXEnums.GradientDirection.DIAGONAL_TOP_LEFT, HealthBarXEnums.GradientDirection.DIAGONAL_BOTTOM_LEFT:
-			var sy: float = 1.0 if style.gradient_direction == HealthBarXEnums.GradientDirection.DIAGONAL_TOP_LEFT else -1.0
+		GodotxHealthBarEnums.GradientDirection.DIAGONAL_TOP_LEFT, GodotxHealthBarEnums.GradientDirection.DIAGONAL_BOTTOM_LEFT:
+			var sy: float = 1.0 if style.gradient_direction == GodotxHealthBarEnums.GradientDirection.DIAGONAL_TOP_LEFT else -1.0
 			for i in range(steps):
 				var t = (float(i) + 0.5) / float(steps)
 				var c = style.gradient_start_color.lerp(style.gradient_end_color, t)
@@ -124,14 +124,14 @@ static func draw_texture_fitted(canvas: CanvasItem, rect: Rect2, texture: Textur
 	var src_rect = Rect2(Vector2.ZERO, ts)
 	var dst_rect = rect
 	match fit_mode:
-		HealthBarXEnums.IconFitMode.FIT:
+		GodotxHealthBarEnums.IconFitMode.FIT:
 			var scale = minf(rect.size.x / ts.x, rect.size.y / ts.y)
 			var sz = ts * scale
 			dst_rect = Rect2(rect.position + (rect.size - sz) * 0.5, sz)
-		HealthBarXEnums.IconFitMode.FILL:
+		GodotxHealthBarEnums.IconFitMode.FILL:
 			var scale = maxf(rect.size.x / ts.x, rect.size.y / ts.y)
 			var sz = ts * scale
 			dst_rect = Rect2(rect.position + (rect.size - sz) * 0.5, sz)
-		HealthBarXEnums.IconFitMode.STRETCH:
+		GodotxHealthBarEnums.IconFitMode.STRETCH:
 			pass
 	canvas.draw_texture_rect_region(texture, dst_rect, src_rect, tint)
