@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="GodotX Health Bar"
-run/main_scene="res://scenes/demo/health_bar_x_demo.tscn"
+run/main_scene="res://scenes/demo/godotx_health_bar_demo.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
